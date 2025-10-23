@@ -17,7 +17,7 @@ const transporter = nodemailer.createTransport({
     secure: false, // Use TLS
     auth: {
         user: 'suryasunadh89@gmail.com',
-        pass: 'zokt itnp kshp scmg'
+        pass: 'abcd efgh ijkl mnop'
     },
     tls: {
         ciphers: 'SSLv3'
@@ -49,7 +49,7 @@ const pool = new Pool({
     user: 'postgres',
     host: 'localhost',
     database: 'sriher_clinical_trials',
-    password: 'Minny#89',
+    password: 'abd#123',
     port: 5432
 });
 
