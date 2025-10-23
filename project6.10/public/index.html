@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRIHER Clinical Trials</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Fix for patient details box overflowing background template */
+        #study-details-section .space-y-4 {
+            max-width: 100%;
+            overflow-x: auto;
+        }
+        #study-details-section table {
+            width: 100%;
+            table-layout: auto;
+            border-collapse: collapse;
+        }
+        #study-details-section th,
+        #study-details-section td {
+            word-wrap: break-word;
+            max-width: 200px;
+            padding: 8px;
+            border: 1px solid #d1d5db;
+        }
+        @media (max-width: 768px) {
+            #study-details-section th,
+            #study-details-section td {
+                max-width: 100px;
+                font-size: 0.875rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+<div class="container mx-auto p-4">
+    <h1 class="text-3xl font-bold mb-6 text-center text-blue-600">SRIHER Clinical Trials</h1>
+
+    <!-- Login Section -->
+<div id="login-section" class="form-section active">
+    <div class="mb-6 p-6 bg-white rounded-lg shadow-lg max-w-md mx-auto">
+        <h2 class="text-xl font-semibold mb-4 text-gray-800">Login</h2>
+        <form id="login-form" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Email</label>
+                <input type="email" id="login-email" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Password</label>
+                <input type="password" id="login-password" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700">role</label>
+                <select id="login-role" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                    <option value="">Select role</option>
+                    <option value="Clinician">Clinician</option>
+                    <option value="Research Team">Research Team</option>
+                </select>
+            </div>
+            <button type="submit" class="w-full px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition duration-200">Login</button>
+            <p class="mt-2 text-center">Don't have an account? <a href="#" onclick="toggleSection('register-section')" class="text-blue-500 hover:underline">Register</a></p>
+        </form>
+    </div>
+</div>
+    <!-- Registration Section -->
+<div id="register-section" class="form-section">
+    <div class="mb-6 p-6 bg-white rounded-lg shadow-lg max-w-md mx-auto">
+        <h2 class="text-xl font-semibold mb-4 text-gray-800">Register</h2>
+        <form id="register-form" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Name</label>
+                <input type="text" id="reg-name" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700">role</label>
+                <select id="reg-role" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                    <option value="">Select role</option>
+                    <option value="Clinician">Clinician</option>
+                    <option value="Research Team">Research Team</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Department</label>
+                <input type="text" id="reg-department" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Email</label>
+                <input type="email" id="reg-email" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Password</label>
+                <input type="password" id="reg-password" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+            </div>
+            <button type="submit" class="w-full px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition duration-200">Register</button>
+            <p class="mt-2 text-center">Already have an account? <a href="#" onclick="toggleSection('login-section')" class="text-blue-500 hover:underline">Login</a></p>
+        </form>
+    </div>
+</div>
+
+    <!-- OTP Verification Section -->
+    <div id="otp-section" class="form-section">
+        <div class="mb-6 p-6 bg-white rounded-lg shadow-lg max-w-md mx-auto">
+            <h2 class="text-xl font-semibold mb-4 text-gray-800">Verify OTP</h2>
+            <form id="otp-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">OTP</label>
+                    <input type="text" id="otp-input" pattern="[0-9]{6}" title="Enter a 6-digit OTP" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                </div>
+                <button type="submit" class="w-full px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition duration-200">Verify OTP</button>
+                <p class="mt-2 text-center"><a href="#" onclick="toggleSection('register-section')" class="text-blue-500 hover:underline">Back to Register</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Change Password Section -->
+    <div id="change-password-section" class="form-section">
+        <div class="mb-6 p-6 bg-white rounded-lg shadow-lg max-w-md mx-auto">
+            <h2 class="text-xl font-semibold mb-4 text-gray-800">Change Password</h2>
+            <form id="change-password-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Current Password</label>
+                    <input type="password" id="current-password" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">New Password</label>
+                    <input type="password" id="new-password" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                </div>
+                <button type="submit" class="w-full px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition duration-200">Change Password</button>
+                <p class="mt-2 text-center"><a href="#" onclick="toggleSection('dashboard-section')" class="text-blue-500 hover:underline">Back to Dashboard</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div id="dashboard-section" class="form-section">
+        <div class="mb-6 p-6 bg-white rounded-lg shadow-lg">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-semibold text-gray-800">Welcome to SRIHER Clinical Trials</h2>
+                <button id="logout-btn" class="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600 transition duration-200">Logout</button>
+            </div>
+            <p class="text-gray-600 mb-4">Start by creating a new study, adding a patient, or changing your password:</p>
+            <div class="flex space-x-4">
+                <button onclick="toggleSection('create-study-section')" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition duration-200">Create Study</button>
+                <button onclick="toggleSection('create-patient-section')" class="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600 transition duration-200">Add Patient</button>
+                <button onclick="toggleSection('change-password-section')" class="px-4 py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600 transition duration-200">Change Password</button>
+            </div>
+            <h3 class="text-lg font-semibold mt-6 text-gray-800">Your Studies</h3>
+            <ul id="study-list" class="list-disc pl-5 mt-2"></ul>
+        </div>
+    </div>
+
+    <!-- Create Study Section -->
+    <div id="create-study-section" class="form-section">
+        <div class="mb-6 p-6 bg-white rounded-lg shadow-lg">
+            <h2 class="text-xl font-semibold mb-4 text-gray-800">Create Study</h2>
+            <form id="create-study-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Study role</label>
+                    <select id="study-category" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                        <option value="">Select category</option>
+                        <option value="Sponsored by Pharma">Sponsored by Pharma</option>
+                        <option value="Sponsored by Govt. body">Sponsored by Govt. body</option>
+                        <option value="Academic study">Academic study</option>
+                        <option value="Investigator Initiated">Investigator Initiated</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Sponsor Details (if applicable)</label>
+                    <input type="text" id="sponsor-details" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Principal Investigator Name</label>
+                    <input type="text" id="pi-name" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">PI Mobile No</label>
+                    <input type="tel" id="pi-mobile" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" pattern="[0-9]{10}" title="Enter a 10-digit phone number" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">PI Email ID</label>
+                    <input type="email" id="pi-email" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                </div>
+                <div id="coi-container">
+                    <label class="block text-sm font-medium text-gray-700">Co-Investigator(s)</label>
+                    <div class="coi-entry space-y-2">
+                        <input type="text" name="coi-name[]" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" placeholder="Name">
+                        <input type="tel" name="coi-mobile[]" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" placeholder="Mobile No" pattern="[0-9]{10}" title="Enter a 10-digit phone number">
+                        <input type="email" name="coi-email[]" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" placeholder="Email">
+                    </div>
+                    <button type="button" onclick="addCoInvestigator()" class="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600 mt-2 transition duration-200">Add Another Co-Investigator</button>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Study Title</label>
+                    <input type="text" id="study-title" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Type of Trial</label>
+                    <select id="type-of-trial" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                        <option value="">Select Type</option>
+                        <option value="Observational study">Observational study</option>
+                        <option value="Interventional study">Interventional study</option>
+                        <option value="Registry">Registry</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Study Design (Max 100 words)</label>
+                    <textarea id="study-design" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required oninput="validateWordCount(this, 100)"></textarea>
+                    <small id="study-design-word-count" class="text-gray-600">0/100 words</small>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Study Contact Person Name</label>
+                    <input type="text" id="contact-name" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Study Contact Person Phone No</label>
+                    <input type="tel" id="contact-phone" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" pattern="[0-9]{10}" title="Enter a 10-digit phone number" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Disease Condition</label>
+                    <input type="text" id="disease-condition" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Intervention</label>
+                    <input type="text" id="intervention" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Study Population</label>
+                    <input type="text" id="study-population" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Inclusion Criteria</label>
+                    <textarea id="inclusion-criteria" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Exclusion Criteria</label>
+                    <textarea id="exclusion-criteria" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Sample Size</label>
+                    <input type="number" id="sample-size" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" min="1" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Start Date of Study</label>
+                    <input type="date" id="start-date" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Tentative End Date of Study</label>
+                    <input type="date" id="end-date" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                </div>
+                <button type="submit" class="w-full px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition duration-200">Submit Study</button>
+                <p class="mt-2 text-center"><a href="#" onclick="toggleSection('dashboard-section')" class="text-blue-500 hover:underline">Back to Dashboard</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Patient Section -->
+    <div id="create-patient-section" class="form-section">
+        <div class="mb-6 p-6 bg-white rounded-lg shadow-lg max-w-4xl mx-auto">
+            <h2 class="text-xl font-semibold mb-4 text-gray-800">Add Patient</h2>
+            <form id="create-patient-form" class="space-y-6">
+                <!-- Study Selection -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Select Study</label>
+                    <select id="patient-study-id" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                        <option value="">Select Study</option>
+                    </select>
+                </div>
+
+                <!-- Personal Information -->
+                <details class="bg-gray-50 p-4 rounded-md" open>
+                    <summary class="text-lg font-medium text-blue-600 cursor-pointer">Personal Information</summary>
+                    <div class="mt-2 space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">First Name</label>
+                                <input type="text" id="patient-first-name" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Last Name</label>
+                                <input type="text" id="patient-last-name" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Middle Name (Optional)</label>
+                                <input type="text" id="patient-middle-name" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Date of Birth</label>
+                                <input type="date" id="patient-date-of-birth" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Gender</label>
+                                <select id="patient-gender" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Phone Number</label>
+                                <input type="tel" id="patient-phone-number" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" pattern="[0-9]{10}" title="Enter a 10-digit phone number">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Email</label>
+                                <input type="email" id="patient-email" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Address</label>
+                            <textarea id="patient-address" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"></textarea>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Emergency Contact Name</label>
+                                <input type="text" id="patient-emergency-contact-name" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Relation</label>
+                                <input type="text" id="patient-emergency-contact-relation" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Emergency Contact Phone</label>
+                                <input type="tel" id="patient-emergency-contact-phone" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" pattern="[0-9]{10}" title="Enter a 10-digit phone number">
+                            </div>
+                        </div>
+                        <!-- Obstetric History -->
+                        <div id="obstetric-history-container" class="space-y-4 mt-4 hidden">
+                            <h3 class="text-lg font-semibold text-gray-800">Obstetric History</h3>
+                            <div class="flex items-center space-x-2">
+                                <input type="checkbox" id="patient-has-given-birth" name="hasGivenBirth" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                <label for="patient-has-given-birth" class="text-sm text-gray-700">Has the patient given birth before?</label>
+                            </div>
+                            <div id="months-since-last-birth-container" class="mt-2 hidden">
+                                <label for="patient-months-since-last-birth" class="block text-sm font-medium text-gray-700">Months since last birth</label>
+                                <input
+                                    type="number"
+                                    id="patient-months-since-last-birth"
+                                    name="monthsSinceLastBirth"
+                                    min="0"
+                                    class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                                    disabled
+                                >
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <input type="checkbox" id="patient-is-pregnant" name="isPregnant" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                <label for="patient-is-pregnant" class="text-sm text-gray-700">Is the patient currently pregnant?</label>
+                            </div>
+                            <div id="pregnancy-months-container" class="mt-2 hidden">
+                                <label for="patient-pregnancy-months" class="block text-sm font-medium text-gray-700">Pregnancy months</label>
+                                <input
+                                    type="number"
+                                    id="patient-pregnancy-months"
+                                    name="pregnancyMonths"
+                                    min="1"
+                                    max="9"
+                                    class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                                    disabled
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Medical History -->
+                <details class="bg-gray-50 p-4 rounded-md">
+                    <summary class="text-lg font-medium text-blue-600 cursor-pointer">Medical History</summary>
+                    <div class="mt-2 space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Past Diagnoses</label>
+                            <textarea id="patient-past-diagnoses" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"></textarea>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold mb-2">Past Surgical/Procedure History</h3>
+                            <div class="space-y-4">
+                                <!-- Aneurysm Repair -->
+                                <div class="flex items-center space-x-4">
+                                    <label class="font-medium text-gray-700">Aneurysm Repair</label>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="checkbox" id="surgical-aneurysm-repair-yes" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                        <span class="text-sm text-gray-700">Yes</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="checkbox" id="surgical-aneurysm-repair-no" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                        <span class="text-sm text-gray-700">No</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <label for="surgical-aneurysm-repair-duration" class="text-sm text-gray-700">Duration:</label>
+                                        <input type="number" id="surgical-aneurysm-repair-duration" class="form-input w-24 px-2 py-1 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" min="0" placeholder="days">
+                                        <span class="text-sm text-gray-700">days</span>
+                                    </div>
+                                </div>
+                                <!-- Angiogram -->
+                                <div class="flex items-center space-x-4">
+                                    <label class="font-medium text-gray-700">Angiogram</label>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="checkbox" id="surgical-angiogram-yes" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                        <span class="text-sm text-gray-700">Yes</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="checkbox" id="surgical-angiogram-no" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                        <span class="text-sm text-gray-700">No</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <label for="surgical-angiogram-duration" class="text-sm text-gray-700">Duration:</label>
+                                        <input type="number" id="surgical-angiogram-duration" class="form-input w-24 px-2 py-1 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" min="0" placeholder="days">
+                                        <span class="text-sm text-gray-700">days</span>
+                                    </div>
+                                </div>
+                                <!-- Blood Vessel Surgery -->
+                                <div class="flex items-center space-x-4">
+                                    <label class="font-medium text-gray-700">Blood Vessel Surgery</label>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="checkbox" id="surgical-blood-vessel-surgery-yes" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                        <span class="text-sm text-gray-700">Yes</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="checkbox" id="surgical-blood-vessel-surgery-no" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                        <span class="text-sm text-gray-700">No</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <label for="surgical-blood-vessel-surgery-duration" class="text-sm text-gray-700">Duration:</label>
+                                        <input type="number" id="surgical-blood-vessel-surgery-duration" class="form-input w-24 px-2 py-1 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" min="0" placeholder="days">
+                                        <span class="text-sm text-gray-700">days</span>
+                                    </div>
+                                </div>
+                                <!-- Carotid Surgery/Stent -->
+                                <div class="flex items-center space-x-4">
+                                    <label class="font-medium text-gray-700">Carotid Surgery/Stent</label>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="checkbox" id="surgical-carotid-surgery-yes" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                        <span class="text-sm text-gray-700">Yes</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="checkbox" id="surgical-carotid-surgery-no" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                        <span class="text-sm text-gray-700">No</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <label for="surgical-carotid-surgery-duration" class="text-sm text-gray-700">Duration:</label>
+                                        <input type="number" id="surgical-carotid-surgery-duration" class="form-input w-24 px-2 py-1 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" min="0" placeholder="days">
+                                        <span class="text-sm text-gray-700">days</span>
+                                    </div>
+                                </div>
+                                <!-- Coronary Bypass -->
+                                <div class="flex items-center space-x-4">
+                                    <label class="font-medium text-gray-700">Coronary Bypass</label>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="checkbox" id="surgical-coronary-bypass-yes" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                        <span class="text-sm text-gray-700">Yes</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="checkbox" id="surgical-coronary-bypass-no" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                        <span class="text-sm text-gray-700">No</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <label for="surgical-coronary-bypass-duration" class="text-sm text-gray-700">Duration:</label>
+                                        <input type="number" id="surgical-coronary-bypass-duration" class="form-input w-24 px-2 py-1 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" min="0" placeholder="days">
+                                        <span class="text-sm text-gray-700">days</span>
+                                    </div>
+                                </div>
+                                <!-- Defibrillator Implant -->
+                                <div class="flex items-center space-x-4">
+                                    <label class="font-medium text-gray-700">Defibrillator Implant</label>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="checkbox" id="surgical-defibrillator-implant-yes" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                        <span class="text-sm text-gray-700">Yes</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="checkbox" id="surgical-defibrillator-implant-no" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                        <span class="text-sm text-gray-700">No</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <label for="surgical-defibrillator-implant-duration" class="text-sm text-gray-700">Duration:</label>
+                                        <input type="number" id="surgical-defibrillator-implant-duration" class="form-input w-24 px-2 py-1 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" min="0" placeholder="days">
+                                        <span class="text-sm text-gray-700">days</span>
+                                    </div>
+                                </div>
+                                <!-- Vascular Stent -->
+                                <div class="flex items-center space-x-4">
+                                    <label class="font-medium text-gray-700">Vascular Stent</label>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="checkbox" id="surgical-vascular-stent-yes" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                        <span class="text-sm text-gray-700">Yes</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="checkbox" id="surgical-vascular-stent-no" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                        <span class="text-sm text-gray-700">No</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <label for="surgical-vascular-stent-duration" class="text-sm text-gray-700">Duration:</label>
+                                        <input type="number" id="surgical-vascular-stent-duration" class="form-input w-24 px-2 py-1 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" min="0" placeholder="days">
+                                        <span class="text-sm text-gray-700">days</span>
+                                    </div>
+                                </div>
+                                <!-- Heart Angioplasty/Stent -->
+                                <div class="flex items-center space-x-4">
+                                    <label class="font-medium text-gray-700">Heart Angioplasty/Stent</label>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="checkbox" id="surgical-heart-angioplasty-yes" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                        <span class="text-sm text-gray-700">Yes</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="checkbox" id="surgical-heart-angioplasty-no" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                        <span class="text-sm text-gray-700">No</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <label for="surgical-heart-angioplasty-duration" class="text-sm text-gray-700">Duration:</label>
+                                        <input type="number" id="surgical-heart-angioplasty-duration" class="form-input w-24 px-2 py-1 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" min="0" placeholder="days">
+                                        <span class="text-sm text-gray-700">days</span>
+                                    </div>
+                                </div>
+                                <!-- Heart Valve Surgery -->
+                                <div class="flex items-center space-x-4">
+                                    <label class="font-medium text-gray-700">Heart Valve Surgery</label>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="checkbox" id="surgical-heart-valve-surgery-yes" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                        <span class="text-sm text-gray-700">Yes</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="checkbox" id="surgical-heart-valve-surgery-no" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                        <span class="text-sm text-gray-700">No</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <label for="surgical-heart-valve-surgery-duration" class="text-sm text-gray-700">Duration:</label>
+                                        <input type="number" id="surgical-heart-valve-surgery-duration" class="form-input w-24 px-2 py-1 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" min="0" placeholder="days">
+                                        <span class="text-sm text-gray-700">days</span>
+                                    </div>
+                                </div>
+                                <!-- Pacemaker Implant -->
+                                <div class="flex items-center space-x-4">
+                                    <label class="font-medium text-gray-700">Pacemaker Implant</label>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="checkbox" id="surgical-pacemaker-implant-yes" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                        <span class="text-sm text-gray-700">Yes</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="checkbox" id="surgical-pacemaker-implant-no" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                        <span class="text-sm text-gray-700">No</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <label for="surgical-pacemaker-implant-duration" class="text-sm text-gray-700">Duration:</label>
+                                        <input type="number" id="surgical-pacemaker-implant-duration" class="form-input w-24 px-2 py-1 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" min="0" placeholder="days">
+                                        <span class="text-sm text-gray-700">days</span>
+                                    </div>
+                                </div>
+                                <!-- Custom Procedure 1 -->
+                                <div class="flex items-center space-x-4">
+                                    <input type="text" id="surgical-custom-procedure-1" class="form-input w-48 px-2 py-1 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" placeholder="Other Procedure">
+                                    <div class="flex items-center space-x-2">
+                                        <input type="checkbox" id="surgical-custom-procedure-1-yes" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                        <span class="text-sm text-gray-700">Yes</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="checkbox" id="surgical-custom-procedure-1-no" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                        <span class="text-sm text-gray-700">No</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <label for="surgical-custom-procedure-1-duration" class="text-sm text-gray-700">Duration:</label>
+                                        <input type="number" id="surgical-custom-procedure-1-duration" class="form-input w-24 px-2 py-1 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" min="0" placeholder="days">
+                                        <span class="text-sm text-gray-700">days</span>
+                                    </div>
+                                </div>
+                                <!-- Custom Procedure 2 -->
+                                <div class="flex items-center space-x-4">
+                                    <input type="text" id="surgical-custom-procedure-2" class="form-input w-48 px-2 py-1 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" placeholder="Other Procedure">
+                                    <div class="flex items-center space-x-2">
+                                        <input type="checkbox" id="surgical-custom-procedure-2-yes" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                        <span class="text-sm text-gray-700">Yes</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="checkbox" id="surgical-custom-procedure-2-no" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                        <span class="text-sm text-gray-700">No</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <label for="surgical-custom-procedure-2-duration" class="text-sm text-gray-700">Duration:</label>
+                                        <input type="number" id="surgical-custom-procedure-2-duration" class="form-input w-24 px-2 py-1 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" min="0" placeholder="days">
+                                        <span class="text-sm text-gray-700">days</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold mb-2">Family Medical History</h3>
+                            <div class="mb-2">
+                                <label class="inline-flex items-center">
+                                    <input type="checkbox" id="family-medical-history-unknown" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                    <span class="ml-2 text-sm text-gray-700">Unknown family medical history</span>
+                                </label>
+                            </div>
+                            <div class="mb-2">
+                                <label class="inline-flex items-center">
+                                    <input type="checkbox" id="no-premature-coronary-disease" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                    <span class="ml-2 text-sm text-gray-700">No family history of premature coronary disease</span>
+                                </label>
+                            </div>
+                            <div class="mb-2">
+                                <label class="inline-flex items-center">
+                                    <input type="checkbox" id="no-sudden-death" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                    <span class="ml-2 text-sm text-gray-700">No family history of sudden death</span>
+                                </label>
+                            </div>
+                            <div id="family-medical-history-table-container" class="mt-4">
+                                <div class="overflow-x-auto">
+                                    <table id="family-medical-history-table" class="min-w-full border-collapse border border-gray-300">
+                                        <thead>
+                                            <tr class="bg-gray-100">
+                                                <th class="border border-gray-300 px-4 py-2 text-left text-sm font-medium text-gray-700">Condition</th>
+                                                <th class="border border-gray-300 px-4 py-2 text-left text-sm font-medium text-gray-700">Father</th>
+                                                <th class="border border-gray-300 px-4 py-2 text-left text-sm font-medium text-gray-700">Mother</th>
+                                                <th class="border border-gray-300 px-4 py-2 text-left text-sm font-medium text-gray-700">Sibling</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="hover:bg-gray-50">
+                                                <td class="border border-gray-300 px-4 py-2">Abnormal Heart Rhythm</td>
+                                                <td class="border border-gray-300 px-4 py-2 text-center">
+                                                    <input type="checkbox" id="family-abnormal-heart-rhythm-father" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                </td>
+                                                <td class="border border-gray-300 px-4 py-2 text-center">
+                                                    <input type="checkbox" id="family-abnormal-heart-rhythm-mother" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                </td>
+                                                <td class="border border-gray-300 px-4 py-2 text-center">
+                                                    <input type="checkbox" id="family-abnormal-heart-rhythm-sibling" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                </td>
+                                            </tr>
+                                            <tr class="hover:bg-gray-50">
+                                                <td class="border border-gray-300 px-4 py-2">Cardiomyopathy</td>
+                                                <td class="border border-gray-300 px-4 py-2 text-center">
+                                                    <input type="checkbox" id="family-cardiomyopathy-father" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                </td>
+                                                <td class="border border-gray-300 px-4 py-2 text-center">
+                                                    <input type="checkbox" id="family-cardiomyopathy-mother" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                </td>
+                                                <td class="border border-gray-300 px-4 py-2 text-center">
+                                                    <input type="checkbox" id="family-cardiomyopathy-sibling" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                </td>
+                                            </tr>
+                                            <tr class="hover:bg-gray-50">
+                                                <td class="border border-gray-300 px-4 py-2">Congestive Heart Failure</td>
+                                                <td class="border border-gray-300 px-4 py-2 text-center">
+                                                    <input type="checkbox" id="family-congestive-heart-failure-father" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                </td>
+                                                <td class="border border-gray-300 px-4 py-2 text-center">
+                                                    <input type="checkbox" id="family-congestive-heart-failure-mother" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                </td>
+                                                <td class="border border-gray-300 px-4 py-2 text-center">
+                                                    <input type="checkbox" id="family-congestive-heart-failure-sibling" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                </td>
+                                            </tr>
+                                            <tr class="hover:bg-gray-50">
+                                                <td class="border border-gray-300 px-4 py-2">Coronary Artery Disease</td>
+                                                <td class="border border-gray-300 px-4 py-2 text-center">
+                                                    <input type="checkbox" id="family-coronary-artery-disease-father" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                </td>
+                                                <td class="border border-gray-300 px-4 py-2 text-center">
+                                                    <input type="checkbox" id="family-coronary-artery-disease-mother" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                </td>
+                                                <td class="border border-gray-300 px-4 py-2 text-center">
+                                                    <input type="checkbox" id="family-coronary-artery-disease-sibling" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                </td>
+                                            </tr>
+                                            <tr class="hover:bg-gray-50">
+                                                <td class="border border-gray-300 px-4 py-2">Diabetes</td>
+                                                <td class="border border-gray-300 px-4 py-2 text-center">
+                                                    <input type="checkbox" id="family-diabetes-father" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                </td>
+                                                <td class="border border-gray-300 px-4 py-2 text-center">
+                                                    <input type="checkbox" id="family-diabetes-mother" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                </td>
+                                                <td class="border border-gray-300 px-4 py-2 text-center">
+                                                    <input type="checkbox" id="family-diabetes-sibling" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                </td>
+                                            </tr>
+                                            <tr class="hover:bg-gray-50">
+                                                <td class="border border-gray-300 px-4 py-2">Heart Attack</td>
+                                                <td class="border border-gray-300 px-4 py-2 text-center">
+                                                    <input type="checkbox" id="family-heart-attack-father" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                </td>
+                                                <td class="border border-gray-300 px-4 py-2 text-center">
+                                                    <input type="checkbox" id="family-heart-attack-mother" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                </td>
+                                                <td class="border border-gray-300 px-4 py-2 text-center">
+                                                    <input type="checkbox" id="family-heart-attack-sibling" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                </td>
+                                            </tr>
+                                            <tr class="hover:bg-gray-50">
+                                                <td class="border border-gray-300 px-4 py-2">Peripheral Vascular Disease</td>
+                                                <td class="border border-gray-300 px-4 py-2 text-center">
+                                                    <input type="checkbox" id="family-peripheral-vascular-disease-father" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                </td>
+                                                <td class="border border-gray-300 px-4 py-2 text-center">
+                                                    <input type="checkbox" id="family-peripheral-vascular-disease-mother" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                </td>
+                                                <td class="border border-gray-300 px-4 py-2 text-center">
+                                                    <input type="checkbox" id="family-peripheral-vascular-disease-sibling" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                </td>
+                                            </tr>
+                                            <tr class="hover:bg-gray-50">
+                                                <td class="border border-gray-300 px-4 py-2">Sudden Death</td>
+                                                <td class="border border-gray-300 px-4 py-2 text-center">
+                                                    <input type="checkbox" id="family-sudden-death-father" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                </td>
+                                                <td class="border border-gray-300 px-4 py-2 text-center">
+                                                    <input type="checkbox" id="family-sudden-death-mother" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                </td>
+                                                <td class="border border-gray-300 px-4 py-2 text-center">
+                                                    <input type="checkbox" id="family-sudden-death-sibling" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                </td>
+                                            </tr>
+                                            <tr class="hover:bg-gray-50">
+                                                <td class="border border-gray-300 px-4 py-2">Valvular Heart Disease</td>
+                                                <td class="border border-gray-300 px-4 py-2 text-center">
+                                                    <input type="checkbox" id="family-valvular-heart-disease-father" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                </td>
+                                                <td class="border border-gray-300 px-4 py-2 text-center">
+                                                    <input type="checkbox" id="family-valvular-heart-disease-mother" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                </td>
+                                                <td class="border border-gray-300 px-4 py-2 text-center">
+                                                    <input type="checkbox" id="family-valvular-heart-disease-sibling" class="form-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Allergies</label>
+                            <textarea id="patient-allergies" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Previous Medications</label>
+                            <textarea id="patient-previous-medications" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"></textarea>
+                        </div>
+                        <!-- Significant Medical History -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Significant Medical History (Past 5 Years)</label>
+                            <div class="flex items-center space-x-4 mt-2">
+                                <label class="flex items-center">
+                                    <input type="radio" name="significant-medical-history" value="yes" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                    <span class="ml-2 text-sm text-gray-700">Yes</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="significant-medical-history" value="no" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" checked>
+                                    <span class="ml-2 text-sm text-gray-700">No</span>
+                                </label>
+                            </div>
+                            <div id="significant-medical-history-table-container" class="mt-4 hidden">
+                                <div class="overflow-x-auto">
+                                    <table class="min-w-full border-collapse border border-gray-300">
+                                        <thead>
+                                            <tr class="bg-gray-100">
+                                                <th class="border border-gray-300 px-4 py-2 text-left text-sm font-medium text-gray-700">ICD-10 Code</th>
+                                                <th class="border border-gray-300 px-4 py-2 text-left text-sm font-medium text-gray-700">Condition</th>
+                                                <th class="border border-gray-300 px-4 py-2 text-left text-sm font-medium text-gray-700">Onset Date</th>
+                                                <th class="border border-gray-300 px-4 py-2 text-left text-sm font-medium text-gray-700">Stop Date</th>
+                                                <th class="border border-gray-300 px-4 py-2 text-center text-sm font-medium text-gray-700">Unknown</th>
+                                                <th class="border border-gray-300 px-4 py-2 text-center text-sm font-medium text-gray-700">Ongoing</th>
+                                                <th class="border border-gray-300 px-4 py-2 text-center text-sm font-medium text-gray-700">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="significant-medical-history-rows"></tbody>
+                                    </table>
+                                </div>
+                                <button type="button" id="add-condition-btn" class="mt-4 px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600 transition duration-200">Add Condition</button>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Current Health Status -->
+                <details class="bg-gray-50 p-4 rounded-md">
+                    <summary class="text-lg font-medium text-blue-600 cursor-pointer">Current Health Status</summary>
+                    <div class="mt-2 space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Current Diagnoses</label>
+                            <textarea id="patient-current-diagnoses" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Symptoms</label>
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full border-collapse border border-gray-300">
+                                    <thead>
+                                        <tr class="bg-gray-100">
+                                            <th class="border border-gray-300 px-4 py-2 text-left text-sm font-medium text-gray-700">Symptom</th>
+                                            <th class="border border-gray-300 px-4 py-2 text-center text-sm font-medium text-gray-700">Yes</th>
+                                            <th class="border border-gray-300 px-4 py-2 text-center text-sm font-medium text-gray-700">No</th>
+                                            <th class="border border-gray-300 px-4 py-2 text-left text-sm font-medium text-gray-700">Duration (days)</th>
+                                            <th class="border border-gray-300 px-4 py-2 text-center text-sm font-medium text-gray-700">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="symptoms-table-body">
+                                        <!-- Baseline Symptoms -->
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="border border-gray-300 px-4 py-2">Chest discomfort</td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="chest_discomfort" value="yes" class="symptom-radio symptom-yes" data-symptom="chest_discomfort">
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="chest_discomfort" value="no" class="symptom-radio symptom-no" data-symptom="chest_discomfort" checked>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2">
+                                                <input type="number" id="chest_discomfort_duration" class="symptom-duration mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-gray-100" min="0" disabled>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center"></td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="border border-gray-300 px-4 py-2">Shortness of breath with walking</td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="shortness_of_breath" value="yes" class="symptom-radio symptom-yes" data-symptom="shortness_of_breath">
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="shortness_of_breath" value="no" class="symptom-radio symptom-no" data-symptom="shortness_of_breath" checked>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2">
+                                                <input type="number" id="shortness_of_breath_duration" class="symptom-duration mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-gray-100" min="0" disabled>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center"></td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="border border-gray-300 px-4 py-2">Light headedness or blackout spells</td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="light_headedness" value="yes" class="symptom-radio symptom-yes" data-symptom="light_headedness">
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="light_headedness" value="no" class="symptom-radio symptom-no" data-symptom="light_headedness" checked>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2">
+                                                <input type="number" id="light_headedness_duration" class="symptom-duration mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-gray-100" min="0" disabled>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center"></td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="border border-gray-300 px-4 py-2">Frequent palpitations or irregular pulse</td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="palpitations" value="yes" class="symptom-radio symptom-yes" data-symptom="palpitations">
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="palpitations" value="no" class="symptom-radio symptom-no" data-symptom="palpitations" checked>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2">
+                                                <input type="number" id="palpitations_duration" class="symptom-duration mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-gray-100" min="0" disabled>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center"></td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="border border-gray-300 px-4 py-2">Leg cramping while walking</td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="leg_cramping" value="yes" class="symptom-radio symptom-yes" data-symptom="leg_cramping">
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="leg_cramping" value="no" class="symptom-radio symptom-no" data-symptom="leg_cramping" checked>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2">
+                                                <input type="number" id="leg_cramping_duration" class="symptom-duration mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-gray-100" min="0" disabled>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center"></td>
+                                        </tr>
+                                        <!-- Problems -->
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="border border-gray-300 px-4 py-2">Heart attack</td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="heart_attack" value="yes" class="symptom-radio symptom-yes" data-symptom="heart_attack">
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="heart_attack" value="no" class="symptom-radio symptom-no" data-symptom="heart_attack" checked>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2">
+                                                <input type="number" id="heart_attack_duration" class="symptom-duration mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-gray-100" min="0" disabled>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center"></td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="border border-gray-300 px-4 py-2">Heart murmur</td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="heart_murmur" value="yes" class="symptom-radio symptom-yes" data-symptom="heart_murmur">
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="heart_murmur" value="no" class="symptom-radio symptom-no" data-symptom="heart_murmur" checked>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2">
+                                                <input type="number" id="heart_murmur_duration" class="symptom-duration mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-gray-100" min="0" disabled>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center"></td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="border border-gray-300 px-4 py-2">Congestive heart failure</td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="congestive_heart_failure" value="yes" class="symptom-radio symptom-yes" data-symptom="congestive_heart_failure">
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="congestive_heart_failure" value="no" class="symptom-radio symptom-no" data-symptom="congestive_heart_failure" checked>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2">
+                                                <input type="number" id="congestive_heart_failure_duration" class="symptom-duration mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-gray-100" min="0" disabled>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center"></td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="border border-gray-300 px-4 py-2">Blockage in any neck or leg arteries</td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="artery_blockage" value="yes" class="symptom-radio symptom-yes" data-symptom="artery_blockage">
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="artery_blockage" value="no" class="symptom-radio symptom-no" data-symptom="artery_blockage" checked>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2">
+                                                <input type="number" id="artery_blockage_duration" class="symptom-duration mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-gray-100" min="0" disabled>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center"></td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="border border-gray-300 px-4 py-2">Aneurysms</td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="aneurysms" value="yes" class="symptom-radio symptom-yes" data-symptom="aneurysms">
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="aneurysms" value="no" class="symptom-radio symptom-no" data-symptom="aneurysms" checked>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2">
+                                                <input type="number" id="aneurysms_duration" class="symptom-duration mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-gray-100" min="0" disabled>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center"></td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="border border-gray-300 px-4 py-2">Heart valve problems</td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="heart_valve_problems" value="yes" class="symptom-radio symptom-yes" data-symptom="heart_valve_problems">
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="heart_valve_problems" value="no" class="symptom-radio symptom-no" data-symptom="heart_valve_problems" checked>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2">
+                                                <input type="number" id="heart_valve_problems_duration" class="symptom-duration mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-gray-100" min="0" disabled>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center"></td>
+                                        </tr>
+                                        <!-- Chronic Illnesses -->
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="border border-gray-300 px-4 py-2">High blood pressure</td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="high_blood_pressure" value="yes" class="symptom-radio symptom-yes" data-symptom="high_blood_pressure">
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="high_blood_pressure" value="no" class="symptom-radio symptom-no" data-symptom="high_blood_pressure" checked>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2">
+                                                <input type="number" id="high_blood_pressure_duration" class="symptom-duration mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-gray-100" min="0" disabled>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center"></td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="border border-gray-300 px-4 py-2">High cholesterol</td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="high_cholesterol" value="yes" class="symptom-radio symptom-yes" data-symptom="high_cholesterol">
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="high_cholesterol" value="no" class="symptom-radio symptom-no" data-symptom="high_cholesterol" checked>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2">
+                                                <input type="number" id="high_cholesterol_duration" class="symptom-duration mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-gray-100" min="0" disabled>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center"></td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="border border-gray-300 px-4 py-2">Diabetes</td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="diabetes" value="yes" class="symptom-radio symptom-yes" data-symptom="diabetes">
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="diabetes" value="no" class="symptom-radio symptom-no" data-symptom="diabetes" checked>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2">
+                                                <input type="number" id="diabetes_duration" class="symptom-duration mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-gray-100" min="0" disabled>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center"></td>
+                                        </tr>
+                                        <!-- Procedures -->
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="border border-gray-300 px-4 py-2">Stress test</td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="stress_test" value="yes" class="symptom-radio symptom-yes" data-symptom="stress_test">
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="stress_test" value="no" class="symptom-radio symptom-no" data-symptom="stress_test" checked>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2">
+                                                <input type="number" id="stress_test_duration" class="symptom-duration mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-gray-100" min="0" disabled>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center"></td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="border border-gray-300 px-4 py-2">Echocardiogram</td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="echocardiogram" value="yes" class="symptom-radio symptom-yes" data-symptom="echocardiogram">
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center">
+                                                <input type="radio" name="echocardiogram" value="no" class="symptom-radio symptom-no" data-symptom="echocardiogram" checked>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2">
+                                                <input type="number" id="echocardiogram_duration" class="symptom-duration mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-gray-100" min="0" disabled>
+                                            </td>
+                                            <td class="border border-gray-300 px-4 py-2 text-center"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <!-- Custom Symptoms -->
+                            <div class="mt-4">
+                                <label class="block text-sm font-medium text-gray-700">Add Other Symptoms</label>
+                                <div class="flex space-x-2 mt-1">
+                                    <input type="text" id="custom-symptom-input" class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" placeholder="Enter symptom name">
+                                    <button type="button" id="add-custom-symptom-btn" class="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600 transition duration-200">Add</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Vital Signs</label>
+                            <textarea id="patient-vital-signs" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Ongoing Treatments</label>
+                            <textarea id="patient-ongoing-treatments" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"></textarea>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Lab Records -->
+                <details class="bg-gray-50 p-4 rounded-md">
+                    <summary class="text-lg font-medium text-blue-600 cursor-pointer">Lab Records</summary>
+                    <div class="mt-2 space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Blood Tests</label>
+                            <textarea id="patient-blood-tests" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Imaging Reports</label>
+                            <textarea id="patient-imaging-reports" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Genetic Screening</label>
+                            <textarea id="patient-genetic-screening" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Biopsy Results</label>
+                            <textarea id="patient-biopsy-results" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"></textarea>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Medications -->
+                <details class="bg-gray-50 p-4 rounded-md">
+                    <summary class="text-lg font-medium text-blue-600 cursor-pointer">Medications</summary>
+                    <div class="mt-2 space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Current Medications</label>
+                            <textarea id="patient-current-medications" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Prescription History</label>
+                            <textarea id="patient-prescription-history" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Drug Interactions</label>
+                            <textarea id="patient-drug-interactions" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"></textarea>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Visit Details -->
+                <details class="bg-gray-50 p-4 rounded-md">
+                    <summary class="text-lg font-medium text-blue-600 cursor-pointer">Visit Details</summary>
+                    <div class="mt-2 space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Consulting Doctor</label>
+                            <input type="text" id="patient-consulting-doctor" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Previous Appointments</label>
+                            <textarea id="patient-previous-appointments" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Scheduled Follow-ups</label>
+                            <textarea id="patient-scheduled-followups" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Referral Information</label>
+                            <textarea id="patient-referral-info" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"></textarea>
+                        </div>
+                    </div>
+                </details>
+
+                <button type="submit" class="w-full px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition duration-200">Submit Patient</button>
+                <p class="mt-2 text-center"><a href="#" onclick="toggleSection('dashboard-section')" class="text-blue-500 hover:underline">Back to Dashboard</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Study Details Section -->
+    <div id="study-details-section" class="form-section">
+        <div class="mb-6 p-6 bg-white rounded-lg shadow-lg max-w-4xl mx-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-semibold text-gray-800">Study Details</h2>
+                <button onclick="showCreatePatientForStudy()" class="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600 transition duration-200">Add Patient to Study</button>
+            </div>
+            <div class="space-y-4">
+                <!-- General Information -->
+                <details class="study-details-section bg-gray-50 p-4 rounded-md" open>
+                    <summary class="text-lg font-medium text-blue-600 cursor-pointer">General Information</summary>
+                    <div class="mt-2 space-y-2">
+                        <p><strong class="text-gray-700">Study ID:</strong> <span id="detail-study-id" class="text-gray-600"></span></p>
+                        <p><strong class="text-gray-700">Title:</strong> <span id="detail-study-title" class="text-gray-600"></span></p>
+                        <p><strong class="text-gray-700">category:</strong> <span id="detail-study-role" class="text-gray-600"></span></p>
+                        <p><strong class="text-gray-700">Sponsor Details:</strong> <span id="detail-sponsor-details" class="text-gray-600"></span></p>
+                    </div>
+                </details>
+
+                <!-- Investigator Information -->
+                <details class="study-details-section bg-gray-50 p-4 rounded-md">
+                    <summary class="text-lg font-medium text-blue-600 cursor-pointer">Investigator Information</summary>
+                    <div class="mt-2 space-y-2">
+                        <p><strong class="text-gray-700">Principal Investigator:</strong> <span id="detail-pi-name" class="text-gray-600"></span> (<span id="detail-pi-email"></span>, <span id="detail-pi-mobile"></span>)</p>
+                        <p><strong class="text-gray-700">Co-Investigators:</strong></p>
+                        <ul id="detail-co-investigators" class="list-disc pl-5 text-gray-600"></ul>
+                    </div>
+                </details>
+
+                <!-- Study Design -->
+                <details class="study-details-section bg-gray-50 p-4 rounded-md">
+                    <summary class="text-lg font-medium text-blue-600 cursor-pointer">Study Design</summary>
+                    <div class="mt-2 space-y-2">
+                        <p><strong class="text-gray-700">Type of Trial:</strong> <span id="detail-type-of-trial" class="text-gray-600"></span></p>
+                        <p><strong class="text-gray-700">Study Design:</strong> <span id="detail-study-design" class="text-gray-600"></span></p>
+                        <p><strong class="text-gray-700">Disease Condition:</strong> <span id="detail-disease-condition" class="text-gray-600"></span></p>
+                        <p><strong class="text-gray-700">Intervention:</strong> <span id="detail-intervention" class="text-gray-600"></span></p>
+                    </div>
+                </details>
+
+                <!-- Study Population -->
+                <details class="study-details-section bg-gray-50 p-4 rounded-md">
+                    <summary class="text-lg font-medium text-blue-600 cursor-pointer">Study Population</summary>
+                    <div class="mt-2 space-y-2">
+                        <p><strong class="text-gray-700">Study Population:</strong> <span id="detail-study-population" class="text-gray-600"></span></p>
+                        <p><strong class="text-gray-700">Inclusion Criteria:</strong> <span id="detail-inclusion-criteria" class="text-gray-600"></span></p>
+                        <p><strong class="text-gray-700">Exclusion Criteria:</strong> <span id="detail-exclusion-criteria" class="text-gray-600"></span></p>
+                        <p><strong class="text-gray-700">Sample Size:</strong> <span id="detail-sample-size" class="text-gray-600"></span></p>
+                    </div>
+                </details>
+
+                <!-- Contact and Timeline -->
+                <details class="study-details-section bg-gray-50 p-4 rounded-md">
+                    <summary class="text-lg font-medium text-blue-600 cursor-pointer">Contact and Timeline</summary>
+                    <div class="mt-2 space-y-2">
+                        <p><strong class="text-gray-700">Contact Person:</strong> <span id="detail-contact-name" class="text-gray-600"></span> (<span id="detail-contact-phone"></span>)</p>
+                        <p><strong class="text-gray-700">Start Date:</strong> <span id="detail-start-date" class="text-gray-600"></span></p>
+                        <p><strong class="text-gray-700">End Date:</strong> <span id="detail-end-date" class="text-gray-600"></span></p>
+                    </div>
+                </details>
+
+                <!-- Patients -->
+                <details class="study-details-section bg-gray-50 p-4 rounded-md">
+                    <summary class="text-lg font-medium text-blue-600 cursor-pointer">Patients</summary>
+                    <div class="mt-2 space-y-4" id="detail-patients">
+                        <p class="text-gray-600">No patients added yet.</p>
+                    </div>
+                </details>
+            </div>
+            <p class="mt-6 text-center"><a href="#" onclick="toggleSection('dashboard-section')" class="text-blue-500 hover:underline">Back to Dashboard</a></p>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    var gk_isXlsx = false;
+    var gk_xlsxFileLookup = {};
+    var gk_fileData = {};
+    function filledCell(cell) {
+        return cell !== '' && cell != null;
+    }
+    function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                    row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                    headerRowIndex = 0;
+                }
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex));
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+    }
+
+    // Function to toggle obstetric history fields based on gender and checkbox states
+    function toggleObstetricFields() {
+        const genderSelect = document.getElementById('patient-gender');
+        const obstetricContainer = document.getElementById('obstetric-history-container');
+        const hasGivenBirthCheckbox = document.getElementById('patient-has-given-birth');
+        const monthsSinceLastBirthContainer = document.getElementById('months-since-last-birth-container');
+        const monthsSinceLastBirthInput = document.getElementById('patient-months-since-last-birth');
+        const isPregnantCheckbox = document.getElementById('patient-is-pregnant');
+        const pregnancyMonthsContainer = document.getElementById('pregnancy-months-container');
+        const pregnancyMonthsInput = document.getElementById('patient-pregnancy-months');
+
+        if (genderSelect.value === 'Female') {
+            obstetricContainer.classList.remove('hidden');
+        } else {
+            obstetricContainer.classList.add('hidden');
+            hasGivenBirthCheckbox.checked = false;
+            isPregnantCheckbox.checked = false;
+            monthsSinceLastBirthContainer.classList.add('hidden');
+            monthsSinceLastBirthInput.disabled = true;
+            monthsSinceLastBirthInput.value = '';
+            pregnancyMonthsContainer.classList.add('hidden');
+            pregnancyMonthsInput.disabled = true;
+            pregnancyMonthsInput.value = '';
+            return;
+        }
+
+        if (hasGivenBirthCheckbox.checked) {
+            monthsSinceLastBirthContainer.classList.remove('hidden');
+            monthsSinceLastBirthInput.disabled = false;
+        } else {
+            monthsSinceLastBirthContainer.classList.add('hidden');
+            monthsSinceLastBirthInput.disabled = true;
+            monthsSinceLastBirthInput.value = '';
+        }
+
+        if (isPregnantCheckbox.checked) {
+            pregnancyMonthsContainer.classList.remove('hidden');
+            pregnancyMonthsInput.disabled = false;
+        } else {
+            pregnancyMonthsContainer.classList.add('hidden');
+            pregnancyMonthsInput.disabled = true;
+            pregnancyMonthsInput.value = '';
+        }
+    }
+
+    // Add event listeners for obstetric history when DOM is loaded
+    document.addEventListener('DOMContentLoaded', () => {
+        const genderSelect = document.getElementById('patient-gender');
+        const hasGivenBirthCheckbox = document.getElementById('patient-has-given-birth');
+        const isPregnantCheckbox = document.getElementById('patient-is-pregnant');
+
+        toggleObstetricFields();
+
+        if (genderSelect) {
+            genderSelect.addEventListener('change', toggleObstetricFields);
+        }
+        if (hasGivenBirthCheckbox) {
+            hasGivenBirthCheckbox.addEventListener('change', toggleObstetricFields);
+        }
+        if (isPregnantCheckbox) {
+            isPregnantCheckbox.addEventListener('change', toggleObstetricFields);
+        }
+    });
+</script>
+<script src="script.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'933767685821afa8',t:'MTc0NTE4MTA3Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'93686675ab790a11',t:'MTc0NTY5NDgzNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+</body>
+</html>

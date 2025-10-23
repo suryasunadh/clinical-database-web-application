@@ -1,0 +1,68 @@
+body {
+    font-family: Arial, sans-serif;
+}
+
+.form-section {
+    display: none;
+}
+
+.form-section.active {
+    display: block;
+}
+
+.coi-entry {
+    margin-bottom: 10px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+small {
+    display: block;
+    margin-top: 5px;
+}
+
+#study-list li {
+    padding: 10px 0;
+}
+
+/* Study Details Section Styles */
+.study-details-section {
+    transition: all 0.3s ease;
+}
+
+.study-details-section summary {
+    padding: 10px;
+    border-radius: 4px;
+    background-color: #f1f5f9;
+    transition: background-color 0.2s ease;
+}
+
+.study-details-section summary:hover {
+    background-color: #e2e8f0;
+}
+
+.study-details-section summary::-webkit-details-marker {
+    display: none;
+}
+
+.study-details-section summary::before {
+    content: '▶';
+    display: inline-block;
+    margin-right: 8px;
+    font-size: 14px;
+}
+
+.study-details-section[open] summary::before {
+    content: '▼';
+}
+
+.study-details-section p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.study-details-section ul {
+    margin-top: 4px;
+}
