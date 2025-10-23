@@ -6,7 +6,7 @@ const transporter = nodemailer.createTransport({
     secure: false, // Use TLS
     auth: {
         user: 'suryasunadh89@gmail.com',
-        pass: 'zokt itnp kshp scmg' // REPLACE WITH YOUR NEW GMAIL APP PASSWORD
+        pass: 'abcd efgh ijkl mnop' // REPLACE WITH YOUR NEW GMAIL APP PASSWORD
     },
     tls: {
         ciphers: 'SSLv3'
